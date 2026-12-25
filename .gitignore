@@ -1,0 +1,25 @@
+# Abhängigkeiten
+node_modules/
+
+# Build-Ergebnis und Astro-Cache
+dist/
+.astro/
+
+# Geheimnisse (GITHUB_TOKEN usw.)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# Editoren
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code: persönliche Einstellungen
+.claude/settings.local.json

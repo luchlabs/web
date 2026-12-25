@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import ProjektKarte from "../components/ProjektKarte.astro";
+import LaborListe from "../components/LaborListe.astro";
+
+const projekte = (await getCollection("projekte")).sort((a, b) => +b.data.begonnen - +a.data.begonnen);
+const labor = (await getCollection("labor")).sort((a, b) => +b.data.datum - +a.data.datum).slice(0, 5);
+---
+<Layout>
+  <section class="intro">
+    <h1>Werkstatt am Rande des Luchs.</h1>
+    <p>
+      Hier dokumentiere ich, was abends und am Wochenende entsteht: Roboter, Sensorik,
+      Hausautomation und Software – mit Code, Messwerten und den Umwegen dazwischen.
+    </p>
+  </section>
+
+  <h2>Projekte</h2>
+  <div class="raster">
+    {projekte.map((p) => <ProjektKarte projekt={p} />)}
+  </div>
+
+  {labor.length > 0 && (
+    <>
+      <h2>Aus dem Labor</h2>
+      <LaborListe eintraege={labor} />
+      <p><a href="/labor/">Alle Laborberichte →</a></p>
+    </>
+  )}
+</Layout>
+<style>
+  .intro { max-width: 40rem; margin-bottom: 1rem; }
+  .intro p { font-size: 1.15rem; color: var(--tinte-2); }
+  .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1.25rem; }
+</style>

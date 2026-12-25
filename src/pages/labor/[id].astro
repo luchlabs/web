@@ -1,0 +1,32 @@
+---
+import { getCollection, getEntries, render, type CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const eintraege = await getCollection("labor");
+  return eintraege.map((eintrag) => ({ params: { id: eintrag.id }, props: { eintrag } }));
+}
+
+const { eintrag } = Astro.props as { eintrag: CollectionEntry<"labor"> };
+const { Content } = await render(eintrag);
+const d = eintrag.data;
+const projekte = await getEntries(d.projekte); // Querverweise auflösen
+---
+<Layout titel={d.titel} beschreibung={d.kurz}>
+  <div class="text">
+    <p class="meta"><a href="/labor/">Labor</a> / {d.art}</p>
+    <h1>{d.titel}</h1>
+    <p class="meta">
+      {d.datum.toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" })}
+      {projekte.length > 0 && <> · für {projekte.map((p, i) => <>{i > 0 && ", "}<a href={`/projekte/${p.id}/`}>{p.data.titel}</a></>)}</>}
+    </p>
+    <p>{d.tags.map((t) => <span class="etikett">{t}</span>)}</p>
+    {d.cover && <Image src={d.cover} alt={d.coverAlt ?? ""} width={1100} class="cover" />}
+    <article><Content /></article>
+  </div>
+</Layout>
+<style>
+  .etikett { margin-right: .35rem; }
+  .cover { width: 100%; height: auto; border-radius: var(--radius); margin: 1rem 0; }
+</style>

@@ -1,0 +1,44 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import Steckbrief from "../../components/Steckbrief.astro";
+import Galerie from "../../components/Galerie.astro";
+import LaborListe from "../../components/LaborListe.astro";
+
+// Eine Seite pro Ordner in src/content/projekte/
+export async function getStaticPaths() {
+  const projekte = await getCollection("projekte");
+  return projekte.map((projekt) => ({ params: { id: projekt.id }, props: { projekt } }));
+}
+
+const { projekt } = Astro.props as { projekt: CollectionEntry<"projekte"> };
+const { Content } = await render(projekt);
+const d = projekt.data;
+
+// Rückverweise: alle Laborberichte, die dieses Projekt nennen
+const berichte = (await getCollection("labor", (e) => e.data.projekte.some((p) => p.id === projekt.id)))
+  .sort((a, b) => +b.data.datum - +a.data.datum);
+---
+<Layout titel={d.titel} beschreibung={d.kurz}>
+  <p class="meta"><a href="/projekte/">Projekte</a> / {projekt.id}</p>
+  <h1>{d.titel}</h1>
+  <p class="lead">{d.kurz}</p>
+  {d.cover && <Image src={d.cover} alt={d.coverAlt ?? ""} width={1280} class="cover" loading="eager" />}
+
+  <div class="spalten">
+    <article class="text"><Content /></article>
+    <div class="rand"><Steckbrief projekt={projekt} /></div>
+  </div>
+
+  {d.galerie.length > 0 && (<><h2>Fotoreihe</h2><Galerie bilder={d.galerie} /></>)}
+
+  {berichte.length > 0 && (<><h2>Zugehörige Laborberichte</h2><LaborListe eintraege={berichte} /></>)}
+</Layout>
+<style>
+  .lead { font-size: 1.15rem; color: var(--tinte-2); max-width: 44rem; }
+  .cover { width: 100%; height: auto; max-height: 30rem; object-fit: cover; border-radius: var(--radius); margin: 1rem 0 0; }
+  .spalten { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; align-items: start; }
+  .rand { position: sticky; top: 1rem; }
+  @media (max-width: 56rem) { .spalten { grid-template-columns: 1fr; } .rand { position: static; order: -1; } }
+</style>

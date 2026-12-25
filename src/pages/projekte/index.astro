@@ -1,0 +1,16 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import ProjektKarte from "../../components/ProjektKarte.astro";
+
+const projekte = (await getCollection("projekte")).sort((a, b) => +b.data.begonnen - +a.data.begonnen);
+---
+<Layout titel="Projekte">
+  <h1>Projekte</h1>
+  <div class="raster">
+    {projekte.map((p) => <ProjektKarte projekt={p} />)}
+  </div>
+</Layout>
+<style>
+  .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+</style>

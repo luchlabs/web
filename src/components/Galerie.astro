@@ -1,0 +1,58 @@
+---
+// Fotoreihe: Vorschaubilder im Raster, Klick öffnet groß.
+// Ohne JavaScript funktioniert es auch – dann öffnet der Link das Bild direkt.
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props { bilder: { bild: ImageMetadata; text: string }[] }
+const { bilder } = Astro.props;
+const gross = await Promise.all(bilder.map((b) => getImage({ src: b.bild, width: 1600 })));
+---
+{bilder.length > 0 && (
+  <section class="galerie" data-galerie>
+    {bilder.map((b, i) => (
+      <figure>
+        <a href={gross[i].src} data-gross={gross[i].src} data-text={b.text}>
+          <Image src={b.bild} alt={b.text} width={480} />
+        </a>
+        <figcaption>{b.text}</figcaption>
+      </figure>
+    ))}
+    <dialog>
+      <img alt="" />
+      <p></p>
+      <button type="button" aria-label="Schließen">✕</button>
+    </dialog>
+  </section>
+)}
+<style>
+  .galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); display: block; }
+  figcaption { font-size: .85rem; color: var(--tinte-2); margin-top: .35rem; }
+  dialog { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1400px); }
+  dialog::backdrop { background: rgb(15 20 17 / .88); }
+  dialog img { max-width: 100%; max-height: 82vh; display: block; border-radius: var(--radius); }
+  dialog p { color: #eee; text-align: center; margin: .6rem 0 0; }
+  dialog button {
+    position: fixed; top: 1rem; right: 1rem; font-size: 1.4rem; background: none; color: #fff;
+    border: 0; cursor: pointer;
+  }
+</style>
+<script>
+  // Das einzige JavaScript der Seite: ein paar Zeilen für die Großansicht
+  document.querySelectorAll<HTMLElement>("[data-galerie]").forEach((g) => {
+    const dlg = g.querySelector("dialog")!;
+    const img = dlg.querySelector("img")!;
+    const txt = dlg.querySelector("p")!;
+    g.querySelectorAll<HTMLAnchorElement>("a[data-gross]").forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        img.src = a.dataset.gross!;
+        img.alt = txt.textContent = a.dataset.text ?? "";
+        dlg.showModal();
+      }),
+    );
+    dlg.addEventListener("click", () => dlg.close()); // Klick irgendwo schließt
+  });
+</script>

@@ -1,0 +1,12 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import LaborListe from "../../components/LaborListe.astro";
+
+const eintraege = (await getCollection("labor")).sort((a, b) => +b.data.datum - +a.data.datum);
+---
+<Layout titel="Labor" beschreibung="Bauteil-Recherchen, Messungen und Notizen aus dem LuchLabs.">
+  <h1>Labor</h1>
+  <p class="meta">Bauteil-Recherchen, Messungen und Notizen – das Wissen zwischen den Projekten.</p>
+  {eintraege.length > 0 ? <LaborListe eintraege={eintraege} /> : <p>Der erste Laborbericht ist in Arbeit.</p>}
+</Layout>

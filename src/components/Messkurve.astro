@@ -1,0 +1,166 @@
+---
+// Liniendiagramm aus einer CSV-Datei – wird beim Build zu reinem SVG gerechnet.
+// Leere Zellen = kein Messwert (Linie wird unterbrochen).
+interface Reihe { spalte: string; name: string }
+interface Props { daten: string; x: string; reihen: Reihe[]; titel: string; xTitel: string; yTitel: string; einheit?: string }
+const { daten, x, reihen, titel, xTitel, yTitel, einheit = "" } = Astro.props;
+
+// CSV einlesen
+const [kopf, ...zeilen] = daten.trim().split(/\r?\n/).map((z) => z.split(",").map((s) => s.trim()));
+const spalte = (n: string) => {
+  const i = kopf.indexOf(n);
+  if (i < 0) throw new Error(`Messkurve: Spalte "${n}" fehlt in CSV (vorhanden: ${kopf.join(", ")})`);
+  return zeilen.map((z) => (z[i] === "" || z[i] === undefined ? null : Number(z[i])));
+};
+const xs = spalte(x) as number[];
+const ys = reihen.map((r) => spalte(r.spalte));
+
+// Achsen mit „runden“ Teilstrichen
+function teilung(max: number, ziel = 5) {
+  const roh = max / ziel, p = 10 ** Math.floor(Math.log10(roh));
+  const schritt = [1, 2, 2.5, 5, 10].map((f) => f * p).find((s) => s >= roh)!;
+  const ende = Math.ceil(max / schritt) * schritt;
+  return { ende, ticks: Array.from({ length: Math.round(ende / schritt) + 1 }, (_, i) => i * schritt) };
+}
+const W = 680, H = 380, L = 58, R = 120, O = 18, U = 52;
+const xMin = Math.min(...xs), xMax = Math.max(...xs);
+const yAchse = teilung(Math.max(...ys.flat().filter((v): v is number => v !== null)));
+const xAchse = teilung(xMax);
+const sx = (v: number) => L + ((v - 0) / xAchse.ende) * (W - L - R);
+const sy = (v: number) => H - U - (v / yAchse.ende) * (H - O - U);
+
+// Linien in Segmente zerlegen (Lücken bei fehlenden Werten)
+const segmente = ys.map((werte) => {
+  const segs: string[] = []; let akt: string[] = [];
+  werte.forEach((v, i) => {
+    if (v === null) { if (akt.length) segs.push(akt.join(" ")); akt = []; }
+    else akt.push(`${sx(xs[i]).toFixed(1)},${sy(v).toFixed(1)}`);
+  });
+  if (akt.length) segs.push(akt.join(" "));
+  return segs;
+});
+
+// Direktbeschriftung am letzten Messpunkt jeder Reihe, mit Kollisionsausgleich
+const labels = reihen.map((r, k) => {
+  const i = ys[k].map((v, j) => (v === null ? -1 : j)).filter((j) => j >= 0).pop()!;
+  return { k, x: sx(xs[i]) + 10, y: sy(ys[k][i]!), name: r.name };
+}).sort((a, b) => a.y - b.y);
+for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 16) labels[i].y = labels[i - 1].y + 16;
+
+const farbe = (k: number) => `var(--reihe-${k + 1})`;
+const formen = ["kreis", "quadrat", "dreieck"]; // zweites Unterscheidungsmerkmal neben der Farbe
+const json = JSON.stringify({ xs, ys, namen: reihen.map((r) => r.name), xTitel, einheit, L, R, W, xEnde: xAchse.ende });
+const id = `mk-${Math.random().toString(36).slice(2, 8)}`;
+---
+<figure class="messkurve" data-messkurve={json}>
+  <figcaption>
+    <strong class="mono">{titel}</strong>
+    <span class="legende">
+      {reihen.map((r, k) => (
+        <span><svg width="14" height="14" viewBox="-7 -7 14 14"><use href={`#${id}-${formen[k]}`} fill={farbe(k)} /></svg>{r.name}</span>
+      ))}
+    </span>
+  </figcaption>
+  <div class="flaeche">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${titel}. Tabelle mit allen Werten darunter.`}>
+      <defs>
+        <circle id={`${id}-kreis`} r="4.5" />
+        <rect id={`${id}-quadrat`} x="-4.2" y="-4.2" width="8.4" height="8.4" rx="1.5" />
+        <path id={`${id}-dreieck`} d="M0 -5.5 L5.2 4 L-5.2 4 Z" />
+      </defs>
+      {yAchse.ticks.map((t) => (
+        <g>
+          <line x1={L} x2={W - R} y1={sy(t)} y2={sy(t)} class="raster" />
+          <text x={L - 8} y={sy(t) + 4} text-anchor="end" class="tick">{t}</text>
+        </g>
+      ))}
+      {xAchse.ticks.filter((t) => t >= xMin - 1e-9 || t === 0).map((t) => (
+        <text x={sx(t)} y={H - U + 20} text-anchor="middle" class="tick">{t}</text>
+      ))}
+      <line x1={L} x2={W - R} y1={H - U} y2={H - U} class="achse" />
+      <text x={(L + W - R) / 2} y={H - 10} text-anchor="middle" class="achsentitel">{xTitel}</text>
+      <text transform={`translate(16 ${(O + H - U) / 2}) rotate(-90)`} text-anchor="middle" class="achsentitel">{yTitel}</text>
+
+      {segmente.map((segs, k) => segs.map((p) => (
+        <polyline points={p} fill="none" stroke={farbe(k)} stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+      )))}
+      {ys.map((werte, k) => werte.map((v, i) => v !== null && (
+        <use href={`#${id}-${formen[k]}`} x={sx(xs[i])} y={sy(v)} fill={farbe(k)} stroke="var(--papier)" stroke-width="2" />
+      )))}
+      {labels.map((l) => (
+        <text x={l.x} y={l.y + 4} class="direkt">{l.name}</text>
+      ))}
+
+      <line class="fadenkreuz" y1={O} y2={H - U} x1="0" x2="0" />
+      <rect class="treffer" x={L} y={O} width={W - L - R} height={H - O - U} />
+    </svg>
+    <div class="tooltip" hidden></div>
+  </div>
+  <details>
+    <summary>Messwerte als Tabelle</summary>
+    <table>
+      <thead><tr><th>{xTitel}</th>{reihen.map((r) => <th>{r.name}</th>)}</tr></thead>
+      <tbody>
+        {xs.map((xv, i) => (
+          <tr><td>{xv}</td>{ys.map((w) => <td>{w[i] ?? "–"}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+</figure>
+
+<style>
+  .messkurve { margin: 2rem 0; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); padding: 1rem 1.1rem .75rem; }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .5rem; font-size: .95rem; }
+  .legende { display: flex; gap: 1rem; font-size: .85rem; color: var(--tinte-2); }
+  .legende span { display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; }
+  .legende svg { flex: none; }
+  .flaeche { position: relative; }
+  .flaeche svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .raster { stroke: var(--linie); stroke-width: 1; }
+  .achse { stroke: var(--tinte-2); stroke-width: 1; }
+  .tick { font: 12px var(--schrift); fill: var(--tinte-2); }
+  .achsentitel { font: 12.5px var(--schrift); fill: var(--tinte-2); }
+  .direkt { font: 600 12.5px var(--schrift); fill: var(--tinte); }
+  .fadenkreuz { stroke: var(--tinte-2); stroke-dasharray: 3 3; opacity: 0; pointer-events: none; }
+  .treffer { fill: transparent; cursor: crosshair; }
+  .tooltip {
+    position: absolute; top: 0; pointer-events: none; background: var(--tinte); color: #fff; font-size: .8rem;
+    padding: .45rem .6rem; border-radius: 6px; white-space: nowrap; line-height: 1.45;
+  }
+  .tooltip :global(b) { font-family: var(--schrift-mono); }
+  details { margin-top: .5rem; font-size: .9rem; }
+  summary { cursor: pointer; color: var(--tinte-2); }
+  table { border-collapse: collapse; margin-top: .5rem; }
+  th, td { padding: .25rem .9rem .25rem 0; text-align: right; border-bottom: 1px solid var(--linie); }
+  th { font-family: var(--schrift-mono); font-weight: 500; color: var(--tinte-2); }
+</style>
+
+<script>
+  // Fadenkreuz + Tooltip: nächster Messpunkt zur Mausposition
+  document.querySelectorAll<HTMLElement>("[data-messkurve]").forEach((fig) => {
+    const d = JSON.parse(fig.dataset.messkurve!);
+    const svg = fig.querySelector<SVGSVGElement>(".flaeche svg")!;
+    const linie = fig.querySelector<SVGLineElement>(".fadenkreuz")!;
+    const tip = fig.querySelector<HTMLDivElement>(".tooltip")!;
+    const treffer = fig.querySelector(".treffer")!;
+    const sx = (v: number) => d.L + (v / d.xEnde) * (d.W - d.L - d.R);
+
+    treffer.addEventListener("pointermove", (e) => {
+      const ev = e as PointerEvent;
+      const box = svg.getBoundingClientRect();
+      const vx = ((ev.clientX - box.left) / box.width) * d.W;
+      let i = 0;
+      d.xs.forEach((x: number, j: number) => { if (Math.abs(sx(x) - vx) < Math.abs(sx(d.xs[i]) - vx)) i = j; });
+      const px = sx(d.xs[i]);
+      linie.setAttribute("x1", String(px)); linie.setAttribute("x2", String(px)); linie.style.opacity = "1";
+      tip.innerHTML = `<b>${d.xTitel}: ${d.xs[i]}</b><br>` + d.namen
+        .map((n: string, k: number) => `${n}: ${d.ys[k][i] ?? "–"}${d.ys[k][i] !== null ? " " + d.einheit : ""}`)
+        .join("<br>");
+      tip.hidden = false;
+      const links = (px / d.W) * box.width;
+      tip.style.left = `${links + (links > box.width / 2 ? -tip.offsetWidth - 12 : 12)}px`;
+    });
+    treffer.addEventListener("pointerleave", () => { linie.style.opacity = "0"; tip.hidden = true; });
+  });
+</script>

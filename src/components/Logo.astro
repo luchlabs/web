@@ -1,0 +1,15 @@
+---
+// Logo B „Rohrkolben-Pegel“: Schilfhalme als Pegelbalken, der Rohrkolben ist das Signal
+const { groesse = 36 } = Astro.props;
+---
+<span class="logo">
+  <svg width={groesse} height={groesse} viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="14" fill="var(--moor)"/><g stroke="var(--moor-hell)" stroke-width="4" stroke-linecap="round"><line x1="14" y1="50" x2="14" y2="40"/><line x1="23" y1="50" x2="23" y2="34"/><line x1="32" y1="50" x2="32" y2="28"/><line x1="41" y1="50" x2="41" y2="22"/><line x1="50" y1="50" x2="50" y2="30"/></g><rect x="46.5" y="13" width="7" height="17" rx="3.5" fill="var(--signal)"/><line x1="50" y1="13" x2="50" y2="8" stroke="var(--signal)" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <span class="wort">Luch<b>Labs</b></span>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: .6rem; }
+  .wort { font-family: var(--schrift-mono); font-weight: 500; font-size: 1.35rem; color: var(--moor); letter-spacing: -0.03em; }
+  .wort b { font-weight: 600; color: var(--signal); }
+</style>

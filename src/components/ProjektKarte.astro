@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+const { projekt } = Astro.props as { projekt: CollectionEntry<"projekte"> };
+const d = projekt.data;
+---
+<a class="karte" href={`/projekte/${projekt.id}/`}>
+  {d.cover
+    ? <Image src={d.cover} alt={d.coverAlt ?? ""} width={640} class="bild" />
+    : <div class="bild ohne-foto"><img src="/favicon.svg" alt="" width="72" height="72" /></div>}
+  <div class="text-teil">
+    <span class={`etikett ${d.status === "in Arbeit" ? "signal" : ""}`}>{d.status}</span>
+    <h3>{d.titel}</h3>
+    <p>{d.kurz}</p>
+  </div>
+</a>
+<style>
+  .karte {
+    display: flex; flex-direction: column; background: var(--flaeche); border: 1px solid var(--linie);
+    border-radius: var(--radius); overflow: hidden; text-decoration: none; color: inherit;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .karte:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgb(0 0 0 / .08); color: inherit; }
+  .bild { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .ohne-foto { display: grid; place-items: center; background: var(--moor-hell); }
+  .text-teil { padding: 1rem 1.1rem 1.2rem; }
+  h3 { margin: .5rem 0 .25rem; }
+  p { margin: 0; color: var(--tinte-2); font-size: .95rem; }
+</style>

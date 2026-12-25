@@ -1,0 +1,48 @@
+---
+import "../styles/global.css";
+import Logo from "../components/Logo.astro";
+
+interface Props { titel?: string; beschreibung?: string }
+const { titel, beschreibung = "Projekte, Messungen und Recherchen aus dem Rhinluch – Elektronik, Robotik, Software." } = Astro.props;
+const pfad = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel ? `${titel} · LuchLabs` : "LuchLabs"}</title>
+    <meta name="description" content={beschreibung} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <header>
+      <div class="inhalt kopf">
+        <a href="/" class="start" aria-label="LuchLabs – Startseite"><Logo /></a>
+        <nav>
+          <a href="/projekte/" aria-current={pfad.startsWith("/projekte") ? "page" : undefined}>Projekte</a>
+          <a href="/labor/" aria-current={pfad.startsWith("/labor") ? "page" : undefined}>Labor</a>
+        </nav>
+      </div>
+    </header>
+    <main class="inhalt"><slot /></main>
+    <footer>
+      <div class="inhalt fuss">
+        <span>© {new Date().getFullYear()} LuchLabs · Kremmen</span>
+        <span><a href="https://github.com/avenqo">GitHub</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
+<style>
+  header { border-bottom: 1px solid var(--linie); background: var(--flaeche); }
+  .kopf { display: flex; align-items: center; justify-content: space-between; padding-block: .9rem; }
+  .start { text-decoration: none; }
+  nav { display: flex; gap: 1.5rem; font-family: var(--schrift-mono); font-weight: 500; }
+  nav a { text-decoration: none; color: var(--tinte-2); }
+  nav a[aria-current="page"] { color: var(--moor); box-shadow: inset 0 -2px 0 var(--signal); }
+  main { padding-block: 2.5rem 4rem; min-height: 70vh; }
+  footer { border-top: 1px solid var(--linie); }
+  .fuss { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding-block: 1.5rem; font-size: .85rem; color: var(--tinte-2); }
+</style>

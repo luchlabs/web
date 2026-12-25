@@ -1,0 +1,15 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Anschrift from "../components/Anschrift.astro";
+---
+<Layout titel="Impressum" beschreibung="Impressum und Anbieterkennzeichnung von LuchLabs.">
+  <article class="text">
+    <h1>Impressum</h1>
+
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <Anschrift mitEmail />
+
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <Anschrift />
+  </article>
+</Layout>

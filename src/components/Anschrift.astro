@@ -1,0 +1,12 @@
+---
+import { betreiber as b } from "../lib/betreiber";
+
+interface Props { mitEmail?: boolean }
+const { mitEmail = false } = Astro.props;
+---
+<p>
+  {b.name}<br />
+  {b.strasse}<br />
+  {b.ort}
+  {mitEmail && <><br />E-Mail: {b.email.includes("@") ? <a href={`mailto:${b.email}`}>{b.email}</a> : b.email}</>}
+</p>

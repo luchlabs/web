@@ -2,8 +2,8 @@
 titel: Wolkenpost – leuchtende Wolke für die Wand
 kurz: Eine Wolke aus dem 3D-Drucker zeigt Uhrzeit, Wetter und Nachrichten und meldet sich bei amtlichen Warnungen.
 repo: avenqo/wolkenpost
-status: läuft # bitte prüfen
-begonnen: 2026-12-07 # erster Commit im Repo – bitte prüfen, die ersten Fotos sind vom 29.11.
+status: abgeschlossen
+begonnen: 2026-11-29 # erste Fotos
 cover: ./titelbild.jpg
 coverAlt: Die Wolkenpost hängt an der Wand, zeigt 10:04 Uhr und leuchtet rundherum blau
 hardware: [ESP32 DevKit, 4 × WS2812B 8×8, WS2812B-Streifen, 74AHCT125, AM312, GL5528, DS18B20, TTP223]
@@ -11,6 +11,7 @@ software: [Arduino / C++, OpenSCAD, KiCad, Open-Meteo, NINA, Telegram]
 tags: [esp32, 3d-druck, led, wetter]
 clips:
   - { video: ./anzeige-im-wechsel.mp4, poster: ./anzeige-im-wechsel.jpg, text: "Die Anzeige wechselt von selbst: Uhrzeit, Datum, Wetter, Tiefst- und Höchstwert, Raumtemperatur" }
+  - { video: ./countdown-feuerwerk.mp4, poster: ./countdown-feuerwerk.jpg, text: "Ein Countdown läuft ab, danach folgen Feuerwerk und Gruß" }
 galerie:
   - { bild: ./bewegungsmelder-am312.jpg, text: "Der Bewegungsmelder AM312 erkennt, ob jemand im Raum ist" }
   - { bild: ./module-in-der-front.jpg, text: "Die vier LED-Module liegen in der gedruckten Front" }
@@ -24,6 +25,10 @@ galerie:
   - { bild: ./update.jpg, text: "Ein Update kommt über WLAN, der Balken zeigt den Fortschritt" }
 ---
 
+## Die Idee
+
+Die Wolkenpost ist ein persönliches Geschenk. Sie soll sicherstellen, „dass man in Verbindung bleibt“.
+
 ## Worum es geht
 
 Die Wolkenpost hängt an der Wand und zeigt Uhrzeit, Datum, Wetter und Raumtemperatur. Dafür hat sie eine
@@ -32,7 +37,10 @@ Anzeige aus 32 × 8 LEDs. Rundherum sitzen 26 weitere LEDs, der Halo. Er zeigt m
 Ein Bewegungsmelder schaltet die Anzeige ein, wenn jemand im Raum ist. Nach zehn Minuten ohne Bewegung
 geht sie wieder aus. Die Helligkeit passt sich dem Raumlicht an.
 
-Einen eigenen Server braucht die Wolke nicht, nur WLAN.
+Für Uhrzeit, Wetter, Warnungen und Telegram-Nachrichten genügt WLAN. Geburtstage und Schlagzeilen
+kommen von einem Server.
+
+Die Wolkenpost ist fertig. Für das nächste Release sind Verbesserungen an der Mechanik geplant.
 
 ## Wann sie sich meldet
 
@@ -54,10 +62,5 @@ Alles Weitere steht auf einer Einstellungsseite, die die Wolke selbst im WLAN be
 - **Steuerung:** Ein ESP32 steuert Anzeige und Halo über einen Pegelwandler (74AHCT125).
 - **Strom:** Die LEDs haben ein eigenes 5-V-Netzteil. Die Firmware begrenzt ihren Strom auf 3 A.
 - **Updates:** Neue Firmware kommt signiert über GitHub und wird erst auf Knopfdruck installiert.
-
-## Was noch offen ist
-
-- Front und Sockel sind mit Heißkleber verbunden, Clips oder Schrauben fehlen noch.
-- Geplant sind Geburtstage und Schlagzeilen, die von einem Server kommen.
 
 Schaltplan, Druckdateien, Firmware und Bedienungsanleitung liegen im [Repository](https://github.com/avenqo/wolkenpost).

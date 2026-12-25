@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import Steckbrief from "../../components/Steckbrief.astro";
 import Galerie from "../../components/Galerie.astro";
+import Clips from "../../components/Clips.astro";
 import LaborListe from "../../components/LaborListe.astro";
 
 // Eine Seite pro Ordner in src/content/projekte/
@@ -30,6 +31,8 @@ const berichte = (await getCollection("labor", (e) => e.data.projekte.some((p) =
     <article class="text"><Content /></article>
     <div class="rand"><Steckbrief projekt={projekt} /></div>
   </div>
+
+  {d.clips.length > 0 && (<><h2>In Bewegung</h2><Clips projekt={projekt.id} clips={d.clips} /></>)}
 
   {d.galerie.length > 0 && (<><h2>Fotoreihe</h2><Galerie bilder={d.galerie} /></>)}
 

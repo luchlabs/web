@@ -19,9 +19,15 @@ cover: ./titelbild.jpg
 coverAlt: Was auf dem Bild zu sehen ist
 galerie:
   - { bild: ./aufbau.jpg, text: "Bildunterschrift" }
+clips:
+  - { video: ./clip.mp4, poster: ./clip.jpg, text: "Bildunterschrift" }
 ```
 
-Ohne `cover` zeigt die Karte die Bildmarke.
+Ohne `cover` zeigt die Karte die Bildmarke. Clips kurz halten: H.264-MP4, höchstens 720p, ohne Ton,
+bis etwa 8 MB. Sie laden erst beim Abspielen.
+
+Originale gehören nach `eingang/` (wird von Git ignoriert). Vor dem Einbinden verkleinern und
+Metadaten entfernen, denn Handyaufnahmen enthalten oft den Standort.
 
 ## Neuer Laborbericht
 

@@ -20,6 +20,8 @@ const projekte = defineCollection({
       software: z.array(z.string()).default([]),
       tags: z.array(z.string()).default([]),
       galerie: z.array(z.object({ bild: image(), text: z.string() })).default([]),
+      // Kurze MP4-Clips im Projektordner, mit Standbild
+      clips: z.array(z.object({ video: z.string().regex(/^\.\/[^/]+\.mp4$/), poster: image(), text: z.string() })).default([]),
     }),
 });
 

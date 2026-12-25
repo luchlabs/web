@@ -31,7 +31,8 @@ async function lade(repo: string): Promise<RepoInfo | null> {
       geaendert: new Date(m.pushed_at),
       sterne: m.stargazers_count,
       sprache: m.language,
-      lizenz: m.license?.spdx_id ?? null,
+      // NOASSERTION: GitHub hat eine Lizenzdatei gefunden, kann sie aber nicht zuordnen
+      lizenz: m.license && m.license.spdx_id !== "NOASSERTION" ? m.license.spdx_id : null,
     };
   } catch (e) {
     console.warn(`[github] ${repo} nicht geladen: ${e}`);

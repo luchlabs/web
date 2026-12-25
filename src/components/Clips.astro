@@ -1,0 +1,32 @@
+---
+// Kurze Videoclips eines Projekts. Geladen wird ein Clip erst beim Abspielen (preload="none").
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props { projekt: string; clips: { video: string; poster: ImageMetadata; text: string }[] }
+const { projekt, clips } = Astro.props;
+
+const dateien = import.meta.glob<string>("/src/content/projekte/*/*.mp4", { query: "?url", import: "default", eager: true });
+const liste = await Promise.all(clips.map(async (c) => {
+  const pfad = `/src/content/projekte/${projekt}/${c.video.replace(/^\.\//, "")}`;
+  if (!dateien[pfad]) throw new Error(`Clip nicht gefunden: ${pfad}`);
+  return { ...c, url: dateien[pfad], bild: await getImage({ src: c.poster, width: Math.min(1280, c.poster.width) }) };
+}));
+---
+<section class="clips">
+  {liste.map((c) => (
+    <figure>
+      <video
+        src={c.url} poster={c.bild.src} width={c.poster.width} height={c.poster.height}
+        controls muted playsinline preload="none" aria-label={c.text}
+      ></video>
+      <figcaption>{c.text}</figcaption>
+    </figure>
+  ))}
+</section>
+<style>
+  .clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  figure { margin: 0; max-width: 44rem; }
+  video { width: 100%; height: auto; display: block; border-radius: var(--radius); background: var(--tinte); }
+  figcaption { font-size: .85rem; color: var(--tinte-2); margin-top: .35rem; }
+</style>

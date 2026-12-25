@@ -2,7 +2,7 @@
 titel: Wolkenpost – leuchtende Wolke für die Wand
 kurz: Eine Wolke aus dem 3D-Drucker zeigt Uhrzeit, Wetter und Nachrichten und meldet sich bei amtlichen Warnungen.
 repo: avenqo/wolkenpost
-status: abgeschlossen
+status: läuft
 begonnen: 2026-11-29 # erste Fotos
 cover: ./titelbild.jpg
 coverAlt: Die Wolkenpost hängt an der Wand, zeigt 10:04 Uhr und leuchtet rundherum blau

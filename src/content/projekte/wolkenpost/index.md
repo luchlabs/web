@@ -1,6 +1,6 @@
 ---
 titel: Wolkenpost – leuchtende Wolke für die Wand
-kurz: Eine Wolke aus dem 3D-Drucker zeigt Uhrzeit, Wetter und Nachrichten und meldet sich bei amtlichen Warnungen.
+kurz: Eine Wolke aus dem 3D-Drucker zeigt Uhrzeit, Wetter und persönliche Nachrichten und meldet sich bei amtlichen Warnungen.
 repo: avenqo/wolkenpost
 status: läuft
 begonnen: 2026-11-29 # erste Fotos
@@ -40,7 +40,7 @@ Anzeige aus 32 × 8 LEDs. Rundherum sitzen 26 weitere LEDs, der Halo. Er zeigt m
 Ein Bewegungsmelder schaltet die Anzeige ein, wenn jemand im Raum ist. Nach zehn Minuten ohne Bewegung
 geht sie wieder aus. Die Helligkeit passt sich dem Raumlicht an.
 
-Für Uhrzeit, Wetter und Warnungen genügt WLAN. Nachrichten und Termine schickt man der Wolke über Telegram.
+Für Uhrzeit, Wetter und Warnungen genügt WLAN. Persönliche Nachrichten und Ereignisse schickt man der Wolke über Telegram.
 
 Die Wolkenpost ist fertig. Für das nächste Release sind Verbesserungen an der Mechanik geplant.
 
@@ -49,7 +49,7 @@ Die Wolkenpost ist fertig. Für das nächste Release sind Verbesserungen an der 
 | Anlass | Was passiert |
 |---|---|
 | Amtliche Warnung (NINA) | Der Text läuft durch, der Halo leuchtet in der Warnfarbe |
-| Nachricht über Telegram | Der Text läuft durch, der Halo atmet grün |
+| Persönliche Nachricht über Telegram | Der Text läuft durch, der Halo atmet grün |
 | Ereignisse  | Bspw. ein Geburtstag oder ein Feiertag: etwa stündlich erscheint ein Hinweis (Countdown), bei null ein Gruß mit Feuerwerk |
 | Silvester | Countdown in der letzten Minute, um Mitternacht Feuerwerk |
 | Raum wird nach längerer Zeit betreten | Ein Begrüßungstext wird angezeigt |

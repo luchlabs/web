@@ -40,8 +40,7 @@ Anzeige aus 32 × 8 LEDs. Rundherum sitzen 26 weitere LEDs, der Halo. Er zeigt m
 Ein Bewegungsmelder schaltet die Anzeige ein, wenn jemand im Raum ist. Nach zehn Minuten ohne Bewegung
 geht sie wieder aus. Die Helligkeit passt sich dem Raumlicht an.
 
-Für Uhrzeit, Wetter, Warnungen und Telegram-Nachrichten genügt WLAN. Geburtstage und Schlagzeilen
-kommen von einem Server.
+Für Uhrzeit, Wetter und Warnungen genügt WLAN. Nachrichten und Termine schickt man der Wolke über Telegram.
 
 Die Wolkenpost ist fertig. Für das nächste Release sind Verbesserungen an der Mechanik geplant.
 

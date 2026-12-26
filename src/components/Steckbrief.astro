@@ -1,10 +1,19 @@
 ---
+import { statSync } from "node:fs";
+import { join } from "node:path";
 import type { CollectionEntry } from "astro:content";
 import { repoInfo, datumDE } from "../lib/github";
 
 const { projekt } = Astro.props as { projekt: CollectionEntry<"projekte"> };
 const d = projekt.data;
 const gh = await repoInfo(d.repo);
+
+// Format und Größe stehen am Link; fehlt die Datei, bricht der Build ab
+const downloads = d.downloads.map((x) => {
+  const mb = statSync(join(process.cwd(), "public", x.datei)).size / 1e6;
+  const groesse = mb < 0.1 ? "unter 0,1" : mb.toLocaleString("de-DE", { maximumFractionDigits: 1 });
+  return { ...x, info: `${x.datei.split(".").pop()!.toUpperCase()}, ${groesse} MB` };
+});
 ---
 <aside class="steckbrief">
   <dl>
@@ -12,6 +21,9 @@ const gh = await repoInfo(d.repo);
     <dt>Begonnen</dt><dd>{d.begonnen.toLocaleDateString("de-DE", { month: "long", year: "numeric" })}</dd>
     {d.hardware.length > 0 && <><dt>Hardware</dt><dd>{d.hardware.join(" · ")}</dd></>}
     {d.software.length > 0 && <><dt>Software</dt><dd>{d.software.join(" · ")}</dd></>}
+    {downloads.length > 0 && (
+      <><dt>Download</dt><dd>{downloads.map((x) => <div><a href={x.datei}>{x.text}</a> <span class="meta">({x.info})</span></div>)}</dd></>
+    )}
     {gh && (
       <>
         <dt>Code</dt>

@@ -21,6 +21,8 @@ galerie:
   - { bild: ./aufbau.jpg, text: "Bildunterschrift" }
 clips:
   - { video: ./clip.mp4, poster: ./clip.jpg, text: "Bildunterschrift" }
+downloads:
+  - { datei: /downloads/anleitung.pdf, text: "Bedienungsanleitung" }
 ```
 
 Ohne `cover` zeigt die Karte die Bildmarke. Clips kurz halten: H.264-MP4, höchstens 720p, ohne Ton,
@@ -28,6 +30,8 @@ bis etwa 8 MB. Sie laden erst beim Abspielen.
 
 Originale gehören nach `eingang/` (wird von Git ignoriert). Vor dem Einbinden verkleinern und
 Metadaten entfernen, denn Handyaufnahmen enthalten oft den Standort.
+
+Downloads liegen in `public/downloads/` und erscheinen im Steckbrief mit Format und Größe.
 
 ## Neuer Laborbericht
 

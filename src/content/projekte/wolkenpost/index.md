@@ -9,6 +9,8 @@ coverAlt: Die Wolkenpost hängt an der Wand, zeigt 10:04 Uhr und leuchtet rundhe
 hardware: [ESP32 DevKit, 4 × WS2812B 8×8, WS2812B-Streifen, 74AHCT125, AM312, GL5528, DS18B20, TTP223]
 software: [Arduino / C++, OpenSCAD, KiCad, Open-Meteo, NINA, Telegram]
 tags: [esp32, 3d-druck, led, wetter]
+downloads:
+  - { datei: /downloads/wolkenpost-bedienungsanleitung.pdf, text: "Bedienungsanleitung" }
 clips:
   - { video: ./anzeige-im-wechsel.mp4, poster: ./anzeige-im-wechsel.jpg, text: "Die Anzeige wechselt von selbst: Uhrzeit, Datum, Wetter, Tiefst- und Höchstwert, Raumtemperatur" }
   - { video: ./countdown-feuerwerk.mp4, poster: ./countdown-feuerwerk.jpg, text: "Ein Countdown läuft ab, danach folgen Feuerwerk und Gruß" }

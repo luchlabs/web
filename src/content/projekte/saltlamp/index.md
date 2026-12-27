@@ -1,7 +1,7 @@
 ---
 titel: Salzlampe RGB
 kurz: Eine Salzkristall-Lampe, die weiß, wann es dunkel wird – ESPHome, MQTT und openHAB 5.
-repo: avenqo/saltlamp
+repo: luchlabs/saltlamp
 status: läuft
 begonnen: 2026-10-25 # erstes Foto
 cover: ./titelbild.jpg

@@ -1,7 +1,7 @@
 ---
 titel: Otto – der Gartenroboter
 kurz: Vom WLAN-ferngesteuerten Fahrgestell zum autonomen, sensorreichen Gartenroboter.
-repo: avenqo/otto-robot
+repo: luchlabs/otto-robot
 status: in Arbeit
 begonnen: 2026-09-18 # erster Commit im Repo – bitte prüfen
 hardware: [Jetson Orin Nano, RP2040, 360°-dToF-LiDAR, L298N, USB-Kamera]

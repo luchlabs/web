@@ -1,7 +1,7 @@
 ---
 titel: Frosch – Wetter- und Umweltsensoren
 kurz: Zwei Sensorknoten auf ESPHome-Basis messen Wetter, Luft und Licht und melden alles per MQTT.
-repo: avenqo/frosch
+repo: luchlabs/frosch
 status: in Arbeit
 begonnen: 2026-10-17 # erster Commit im Repo – bitte prüfen
 hardware: [ESP8266 NodeMCU, BMP280 / BME280, SPS30, ADS1115, MQ-2, HC-SR501]

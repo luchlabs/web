@@ -1,7 +1,7 @@
 ---
 titel: Wolkenpost – leuchtende Wolke für die Wand
 kurz: Eine Wolke aus dem 3D-Drucker zeigt Uhrzeit, Wetter und persönliche Nachrichten und meldet sich bei amtlichen Warnungen.
-repo: avenqo/wolkenpost
+repo: luchlabs/wolkenpost
 status: läuft
 begonnen: 2026-11-29 # erste Fotos
 cover: ./titelbild.jpg
@@ -69,4 +69,4 @@ Die Wolkenpost verfügt über einen eigenen Webserver, über den der Anwender vi
 - **Strom:** Es genügt ein 5-V-Netzteil (2A). Die Firmware begrenzt ihren Strom ebenfalls.
 - **Updates:** Neue Firmware kommt signiert über GitHub und wird erst auf Knopfdruck installiert.
 
-Schaltplan, Druckdateien, Firmware und Bedienungsanleitung liegen im [Repository](https://github.com/avenqo/wolkenpost).
+Schaltplan, Druckdateien, Firmware und Bedienungsanleitung liegen im [Repository](https://github.com/luchlabs/wolkenpost).

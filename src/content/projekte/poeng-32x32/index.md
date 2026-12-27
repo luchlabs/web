@@ -56,4 +56,10 @@ Beschleunigung, Siegpunkte, Farbe, Helligkeit und Lautstärke verstellen.
 
 Gedacht ist das Ganze als Plattform. Auf 32 × 32 LEDs passen auch noch andere Spiele.
 
+## Die Premiere
+
+Im September 2026 war es so weit: Premiere beim Erntefest in Kremmen. Das Wetter war schlecht, die Laune nicht.
+Viele Kinder hatten ganz offensichtlich ordentlich Spaß, und so mancher Elternteil auch. Es gab sogar den
+einen oder anderen Wiederholungstäter.
+
 <small>Pong ist eine Marke von Atari. PöNG 32x32 ist ein privates Bastelprojekt und hat mit Atari nichts zu tun.</small>

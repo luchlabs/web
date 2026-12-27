@@ -13,7 +13,8 @@ const projekte = defineCollection({
       kurz: z.string(),                       // ein Satz für Karte und Vorschau
       repo: z.string().optional(),            // "owner/name" – optional
       status: z.enum(["Idee", "in Arbeit", "läuft", "abgeschlossen"]),
-      begonnen: z.coerce.date(),
+      begonnen: z.coerce.date(),              // sortiert die Projekte
+      begonnenText: z.string().optional(),    // ersetzt die Anzeige, z. B. "Anfang 2026"
       cover: image().optional(),             // ohne Foto erscheint die Bildmarke
       coverAlt: z.string().optional(),
       hardware: z.array(z.string()).default([]),

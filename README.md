@@ -31,6 +31,8 @@ bis etwa 8 MB. Sie laden erst beim Abspielen.
 Originale gehören nach `eingang/` (wird von Git ignoriert). Vor dem Einbinden verkleinern und
 Metadaten entfernen, denn Handyaufnahmen enthalten oft den Standort.
 
+`begonnen` sortiert die Projekte. Ist der Monat unklar, ersetzt `begonnenText: Anfang 2026` die Anzeige im Steckbrief.
+
 Downloads liegen in `public/downloads/` und erscheinen im Steckbrief mit Format und Größe.
 
 ## Neuer Laborbericht

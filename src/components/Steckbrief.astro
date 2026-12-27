@@ -18,7 +18,7 @@ const downloads = d.downloads.map((x) => {
 <aside class="steckbrief">
   <dl>
     <dt>Status</dt><dd><span class={`etikett ${d.status === "in Arbeit" ? "signal" : ""}`}>{d.status}</span></dd>
-    <dt>Begonnen</dt><dd>{d.begonnen.toLocaleDateString("de-DE", { month: "long", year: "numeric" })}</dd>
+    <dt>Begonnen</dt><dd>{d.begonnenText ?? d.begonnen.toLocaleDateString("de-DE", { month: "long", year: "numeric" })}</dd>
     {d.hardware.length > 0 && <><dt>Hardware</dt><dd>{d.hardware.join(" · ")}</dd></>}
     {d.software.length > 0 && <><dt>Software</dt><dd>{d.software.join(" · ")}</dd></>}
     {downloads.length > 0 && (

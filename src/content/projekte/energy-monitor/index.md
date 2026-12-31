@@ -22,13 +22,13 @@ Wer ein Haus mit Photovoltaik und Batterie betreibt, kennt das Dilemma: Irgendwo
 
 Genau da setzt der Energie-Monitor an.
 
-Er zeigt auf einen Blick, was gerade im Haus passiert: Wie viel Energie wird gerade verbraucht? Wie viel kommt von der PV-Anlage? Womit wird die Batterie geladen – oder entladen? Kein Scrollen, kein Umrechnen, kein „Warte mal, wo steht der kW-Peak-Wert?“ – einfach hinschauen und sofort wissen, wo man steht.
+Er zeigt auf einen Blick, was gerade im Haus passiert: Wie viel Energie wird gerade verbraucht? Wie viel kommt von der PV-Anlage? Wird die Batterie gerade geladen – oder entladen? Kein Scrollen, kein Umrechnen, kein „Warte mal, wo steht der kW-Peak-Wert?“ – einfach hinschauen und sofort wissen, wo man steht.
 
 Ja, die Daten kann ich auch auf dem Handy abrufen. Die App funktioniert, die Cloud ist synchronisiert, die Kurven sehen beeindruckend aus. Aber dafür muss ich das Handy rausholen. Es liegt in der Hosentasche, im Ladekabel, im Rucksack – und ehrlich gesagt: Zwischen Wäsche falten, Kind abholen und dem Wocheneinkauf fällt mir dann meistens nicht mehr ein, mal kurz die Erzeugungsleistung zu prüfen.
 
 Der Monitor an der Wand – oder im Schrank, wo die Technik eh steht – hat den entscheidenden Vorteil: Er ist immer da. Man schaut rüber, während man das Wasser ablässt oder den Kaffee macht, und sieht in Sekunden, ob die PV gerade mehr erzeugt, als das Haus verbraucht, oder ob gerade der Netzbezug hochgefahren ist. Die Werte sind keine Information, die man sich holen muss. Sie sind Information, die einem entgegentritt.
 
-Und genau das macht den Unterschied. Ein Wert, den man nie sieht, nützt einem wenig – so schön das Dashboard auch aussieht. Ein Wert, der einfach da ist, prägt das eigene Energieverhalten, macht Effekte sichtbar und hält den Spieß, den man in PV und Speicher investiert hat, ständig im Bewusstsein.
+Und genau das macht den Unterschied. Ein Wert, den man nie sieht, nützt einem wenig – so schön das Dashboard auch aussieht. Ein Wert, der einfach da ist, prägt das eigene Energieverhalten, macht Effekte sichtbar und hält das Geld, das man in PV und Speicher investiert hat, ständig im Bewusstsein.
 
 Kurz: Die App ist schön zum Nachschauen. Der Monitor an der Wand ist schön zum Leben.
 
